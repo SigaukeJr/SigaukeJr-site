@@ -1,4 +1,6 @@
 ---
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
 const { title } = Astro.props;
 ---
 
@@ -9,6 +11,8 @@ const { title } = Astro.props;
   <title>{title} | Abel Sigauke </title>
  </head>
  <body>
+  <Header />
   <slot />
+  <Footer />
  </body>
 </html> 
