@@ -8,7 +8,6 @@ export const aboutData = {
     },
     studies: {
         label: "01 // CURRENT STUDIES",
-        heading: "Current Studies",
         items: [
             "Foundation in Computing",
             "Starting a cybersecurity degree in 2027",
@@ -16,9 +15,8 @@ export const aboutData = {
     },
     aspirations: {
         label: "02 // DREAMS AND ASPIRATIONS",
-        heading: "Dreams and aspirations",
         items: [
-            "Become  the greatest cybersecurity specialist.",
+            "Become the greatest cybersecurity specialist.",
             "Found the strongest cybersecurity firm.",
             "Build an AI model specifically tailored to cybersecurity (NEO).",
             "Finish an Ironman marathon."
@@ -29,6 +27,7 @@ export const aboutData = {
         heading: "2027 TIMELINE",
         milestones: [
             {
+                tag: "Q1",
                 period: "Quarter 1",
                 goals: [
                      "Finish and understand cybersecurity theory.",
@@ -37,6 +36,7 @@ export const aboutData = {
                 ],
             },
             {
+                tag: "Q2",
                 period: "Quarter 2",
                 goals: [
                     "Understand AI machine learning.",
