@@ -1,0 +1,79 @@
+---
+const { studies, aspirations, timeline } = Astro.props;
+---
+
+<section class="grid">
+ <div class="card">
+  <p class="label">{studies.label}</p>
+  <ul>{studies.items.map((item) =>
+   <li>{item}</li>)}
+  </ul>
+ </div>
+
+ <div class="card">
+  <p class="label">{aspirations.label}</p>
+  <ul>{aspirations.items.map((item) =>
+   <li>{item}</li>)}
+  </ul>
+ </div>
+
+ <div class="card wide">
+  <p class="label">{timeline.label}</p>
+  <h2>{timeline.heading}</h2>
+  <div class="quarters">
+    {timeline.milestones.map((m) => (
+        <div class="card">
+         <h3>[ {m.tag} ] {m.period}</h3>
+         <ul>{m.goals.map((goal) =>
+          <li>{goal}</li>)}
+         </ul>
+        </div> 
+    ))}
+  </div>
+ </div>
+</section>
+
+<style>
+ .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    max-width: 960px;
+    margin: 3rem auto;
+ }
+
+ .card {
+    border: 1.5px solid #000;
+    padding: 1.25rem;
+ }
+ 
+ .wide {
+    grid-column: 1 / -1;
+ }
+ .label {
+    font-family: monospace;
+    font-size: 0.8rem;
+    margin: 0;
+    border-bottom: 1px soild #000;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+ }
+
+ h2 {
+    border-bottom: 1px solid #000;
+    padding-bottom: 0.5rem;
+ }
+
+ .quarters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+ }
+
+ @media (max-width: 768px) {
+    .grid,
+    .quarters {
+        grid-template-columns: 1fr;
+    }
+ }
+</style>

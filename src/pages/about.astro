@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroVideo from '../components/about/HeroVideo.astro';
+import InfoColumns from '../components/about/InfoColumns.astro';
+import { aboutData } from '../data/about';
+---
+<BaseLayout title="About">
+ <h1>{aboutData.greeting}</h1>
+ <p>{ aboutData.statusTag}</p>
+ <HeroVideo embedUrl={ aboutData.video.embedUrl} caption={ aboutData.video.caption} />
+ <InfoColumns studies={ aboutData.studies} aspirations={aboutData.aspirations} timeline={ aboutData.timeline} />
+</BaseLayout>
