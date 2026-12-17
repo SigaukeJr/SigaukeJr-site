@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await 
+getCollection('articles')).sort(
+     (a, b) => b.data.date.vauleOf() - 
+     a.data.date.vauleOf()
+);
+---
+
+<BaseLayout title="Articles">
+ <h1>Articles</h1>
+
+ {articles.length === 0 ? (
+    <p>No articles yet.</p>
+ ) : (
+    <ul>
+      {article.map((articles) => (
+        <li>
+         <a href={`/articles/${article.id}/`}> {article.data.title} </a>
+         <time datetime={article.data.date.toISOString()}>{article.data.date.toLocaleDateString('en-GB')}</time>
+         <p>{article.data.description}</p>
+        </li>
+ ))}
+    </ul>
+ )}
+</BaseLayout>
